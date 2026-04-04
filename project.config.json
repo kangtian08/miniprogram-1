@@ -1,0 +1,12 @@
+{
+  "miniprogramRoot": "./",
+  "projectname": "school-advisor-collect",
+  "description": "学生背景采集，导出 JSON 供顾问本地择校程序导入",
+  "appid": "wx99904a7ccf3be0a3",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "minified": true
+  },
+  "compileType": "miniprogram"
+}

@@ -1,0 +1,25 @@
+【微信小程序 · 学生背景采集】
+
+1. 用微信开发者工具打开本 miniprogram 目录（或把整个 school-advisor 仓库克隆后只打开 miniprogram）。
+2. 在 project.config.json 里把 appid 改成你的小程序 AppID（测试可用测试号）。
+   【若弹出「更改 AppID 失败 touristappid」/ Error: tourist appid】
+   - 这是工具不允许把项目改成「游客 AppID」导致的，与页面代码无关。
+   - 处理：微信开发者工具 → 右上角「详情」→「基本信息」→ 在 AppID 处选「测试号」（按提示用微信扫码领取），或填入你在 mp.weixin.qq.com 注册的小程序真实 AppID；不要选/填 touristappid 作为「要改成的」目标。
+   - 改好后可同步修改本目录 project.config.json 里的 "appid" 字段，与详情里一致，避免下次打开又冲突。
+3. 编译预览：学生填写后点「复制 JSON 发给顾问」。
+4. JSON 格式与桌面/网页版「导入」一致，字段对应后端 StudentProfile。
+
+顾问在本地：
+  打开择校网页或 exe →「顾问端 · 导入学生 JSON」→ 粘贴或选文件 → 生成推荐 / 下载 PDF。
+
+无需为采集端配置 request 合法域名（本小程序不向你的服务器发请求）。
+
+【关于「项目目录」为什么一改就不行】
+- 微信要求：导入时的「目录」必须是「这一层里就有 app.json」的文件夹，也就是必须选 …\miniprogram，不能选上一级 school-advisor。
+- project.config.json 里的 miniprogramRoot 请保持为 "./"，不要改成 ../ 或其它路径，否则工具会找不到 app.json。
+- 若把整个项目挪到别的盘：先关闭开发者工具里的该项目，再在新位置重新「导入项目」选新的 miniprogram 路径；不要只改旧路径里的配置硬指向新位置。
+- 若仍异常：删除 miniprogram 下自动生成的 project.private.config.json（若有）后重新打开项目。
+
+【调试器里 5 个错误、8 个警告】
+- 先点开底部「调试器」里的「Console / 控制台」标签，看红色报错的具体文件与行号；把完整报错文字复制出来才能精确改代码。
+- 部分警告来自扩展或工具（例如与 project.miniapp.json 关联的编辑器），若模拟器里「填写留学背景」能正常用，可先忽略非红色的提示；若红色报错指向 pages/collect 下的 wxml/js，把内容发维护者即可。

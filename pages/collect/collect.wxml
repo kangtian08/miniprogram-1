@@ -1,0 +1,78 @@
+<scroll-view class="wrap" scroll-y>
+  <view class="tip">
+    本小程序仅用于填写你的留学背景。提交后请点「复制 JSON」将内容发给顾问；择校匹配与报告由顾问在本地电脑上完成，无需向你开放服务器。
+  </view>
+
+  <view class="block">
+    <text class="label">GPA（0～4.0）</text>
+    <text class="hint">按学校常用制式填写绩点。</text>
+    <input class="input" type="digit" value="{{gpa}}" bindinput="onGpa" placeholder="如 3.65" />
+  </view>
+
+  <view class="block">
+    <text class="label">高中课程类型</text>
+    <picker mode="selector" range="{{curricula}}" value="{{curriculumIndex}}" bindchange="onCurriculumPick">
+      <view class="picker">{{curricula[curriculumIndex]}}</view>
+    </picker>
+  </view>
+
+  <view class="block">
+    <text class="label">标化成绩（选填）</text>
+    <text class="hint">托福 0～120；雅思 0～9；SAT 0～1600；ACT 0～36。</text>
+    <view class="row2">
+      <view class="col">
+        <input class="input" type="number" value="{{toefl}}" bindinput="onToefl" placeholder="TOEFL" />
+      </view>
+      <view class="col">
+        <input class="input" type="digit" value="{{ielts}}" bindinput="onIelts" placeholder="IELTS" />
+      </view>
+    </view>
+    <view class="row2" style="margin-top: 16rpx;">
+      <view class="col">
+        <input class="input" type="number" value="{{sat}}" bindinput="onSat" placeholder="SAT" />
+      </view>
+      <view class="col">
+        <input class="input" type="number" value="{{act}}" bindinput="onAct" placeholder="ACT" />
+      </view>
+    </view>
+  </view>
+
+  <view class="block">
+    <text class="label">意向国家/地区（可多选）</text>
+    <text class="hint">勾选「其他」时，下方用英文逗号填写二位代码，如 FR, IT。</text>
+    <checkbox-group bindchange="onCountriesChange">
+      <label wx:for="{{countryOptions}}" wx:key="code" class="cb-item">
+        <checkbox value="{{item.code}}" checked="{{item.checked}}" /> {{item.label}}
+      </label>
+    </checkbox-group>
+    <input wx:if="{{hasOtherCountry}}" class="input" style="margin-top: 16rpx;" value="{{countryOther}}" bindinput="onCountryOther" placeholder="其他国家代码，逗号分隔" />
+  </view>
+
+  <view class="block">
+    <text class="label">目标专业（大类）</text>
+    <picker mode="selector" range="{{majors}}" value="{{majorIndex}}" bindchange="onMajorPick">
+      <view class="picker">{{majors[majorIndex]}}</view>
+    </picker>
+    <input wx:if="{{majorIsOther}}" class="input" style="margin-top: 16rpx;" value="{{majorOther}}" bindinput="onMajorOther" placeholder="多个专业用英文逗号分隔" />
+  </view>
+
+  <view class="block">
+    <text class="label">活动与兴趣（大类）</text>
+    <picker mode="selector" range="{{interests}}" value="{{interestIndex}}" bindchange="onInterestPick">
+      <view class="picker">{{interests[interestIndex]}}</view>
+    </picker>
+    <input wx:if="{{interestIsOther}}" class="input" style="margin-top: 16rpx;" value="{{interestOther}}" bindinput="onInterestOther" placeholder="多个用逗号分隔" />
+  </view>
+
+  <view class="block">
+    <text class="label">年度留学预算（人民币）</text>
+    <picker mode="selector" range="{{budgetLabels}}" value="{{budgetIndex}}" bindchange="onBudgetPick">
+      <view class="picker">{{budgetLabels[budgetIndex]}}</view>
+    </picker>
+  </view>
+
+  <button class="btn-primary" bindtap="onCopyJson">复制 JSON 发给顾问</button>
+  <button class="btn-secondary" bindtap="onPreview">预览 JSON</button>
+
+  <text wx:if="{{showJson}}" class="json-preview" selectable>{{jsonPreview}}</text>
+</scroll-view>

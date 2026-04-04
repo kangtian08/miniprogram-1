@@ -1,0 +1,4 @@
+{
+  "desc": "留学择校学生背景采集",
+  "rules": [{ "action": "allow", "page": "*" }]
+}

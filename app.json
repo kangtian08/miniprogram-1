@@ -1,0 +1,10 @@
+{
+  "pages": ["pages/collect/collect"],
+  "window": {
+    "navigationBarTitleText": "留学背景采集",
+    "navigationBarBackgroundColor": "#1e3a5f",
+    "navigationBarTextStyle": "white"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
