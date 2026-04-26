@@ -1,8 +1,13 @@
 {
-  "pages": ["pages/collect/collect"],
+  "pages": [
+    "pages/index/index",
+    "pages/collect/collect",
+    "pages/english/english",
+    "pages/school-match/school-match"
+  ],
   "window": {
-    "navigationBarTitleText": "留学背景采集",
-    "navigationBarBackgroundColor": "#1e3a5f",
+    "navigationBarTitleText": "奇迹说学习平台",
+    "navigationBarBackgroundColor": "#3b82f6",
     "navigationBarTextStyle": "white"
   },
   "style": "v2",

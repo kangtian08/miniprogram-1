@@ -1,0 +1,79 @@
+.page {
+  min-height: 100vh;
+  background: #f8fafc;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12rpx;
+}
+
+.btn {
+  border-radius: 10rpx;
+  font-size: 26rpx;
+}
+
+.primary {
+  background: #2563eb;
+  color: #fff;
+}
+
+.status {
+  display: block;
+  margin: 14rpx 0;
+  color: #475569;
+  font-size: 24rpx;
+}
+
+.summary {
+  background: #ffffff;
+  border: 1rpx solid #e2e8f0;
+  border-radius: 12rpx;
+  padding: 18rpx;
+  margin-bottom: 14rpx;
+}
+
+.title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.line {
+  display: block;
+  margin-top: 6rpx;
+  color: #334155;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.danger {
+  color: #b91c1c;
+}
+
+.group {
+  margin-top: 12rpx;
+}
+
+.group-title {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.school-card {
+  background: #ffffff;
+  border: 1rpx solid #e2e8f0;
+  border-radius: 10rpx;
+  padding: 14rpx;
+  margin-bottom: 8rpx;
+}
+
+.school-name {
+  display: block;
+  font-weight: 700;
+  color: #0f172a;
+}

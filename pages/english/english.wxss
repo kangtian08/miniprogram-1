@@ -1,0 +1,238 @@
+.page {
+  min-height: 100vh;
+  background: #f8fafc;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.btn {
+  border-radius: 10rpx;
+  font-size: 26rpx;
+}
+
+.primary {
+  background: #2563eb;
+  color: #fff;
+}
+
+.submit {
+  background: #16a34a;
+  color: #fff;
+}
+
+.meta {
+  margin-bottom: 10rpx;
+  color: #334155;
+  font-size: 24rpx;
+  display: flex;
+  justify-content: space-between;
+}
+
+.question {
+  margin-top: 14rpx;
+  background: #fff;
+  border: 1rpx solid #e2e8f0;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.q-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.q-stem {
+  display: block;
+  color: #1e293b;
+  margin-bottom: 14rpx;
+  line-height: 1.5;
+}
+
+.opt {
+  background: #f1f5f9;
+  border: 1rpx solid #cbd5e1;
+  border-radius: 10rpx;
+  padding: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.input {
+  border: 1rpx solid #cbd5e1;
+  border-radius: 10rpx;
+  padding: 14rpx;
+  margin: 10rpx 0 14rpx;
+}
+
+.report {
+  margin-top: 16rpx;
+  background: #fff;
+  border: 1rpx solid #e2e8f0;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.report-title {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 12rpx;
+}
+
+.cards {
+  display: grid;
+  gap: 10rpx;
+}
+
+.score-card,
+.weak-card {
+  border-radius: 10rpx;
+  padding: 14rpx;
+}
+
+.score-card {
+  background: #eff6ff;
+  border: 1rpx solid #bfdbfe;
+}
+
+.weak-card {
+  background: #fff7ed;
+  border: 1rpx solid #fed7aa;
+}
+
+.k {
+  display: block;
+  color: #64748b;
+  font-size: 22rpx;
+}
+
+.v {
+  display: block;
+  color: #0f172a;
+  margin-top: 4rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.chart-block {
+  margin-top: 14rpx;
+  border: 1rpx solid #e2e8f0;
+  border-radius: 10rpx;
+  padding: 12rpx;
+}
+
+.chart-title {
+  display: block;
+  margin-bottom: 8rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.bar-item {
+  margin-bottom: 8rpx;
+}
+
+.bar-meta {
+  display: flex;
+  justify-content: space-between;
+  color: #475569;
+  font-size: 22rpx;
+}
+
+.bar-track {
+  margin-top: 4rpx;
+  height: 12rpx;
+  border-radius: 999rpx;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6 0%, #22c55e 100%);
+}
+
+.radar-canvas {
+  width: 300px;
+  height: 300px;
+  display: block;
+  margin: 0 auto;
+}
+
+.comment {
+  display: block;
+  color: #334155;
+  line-height: 1.7;
+  font-size: 24rpx;
+}
+
+.action-item {
+  font-size: 24rpx;
+  color: #334155;
+  line-height: 1.7;
+  margin-bottom: 6rpx;
+}
+
+.status {
+  display: block;
+  margin-top: 14rpx;
+  color: #475569;
+  font-size: 24rpx;
+}
+
+/* 推荐练习样式 */
+.recommend-section {
+  margin-bottom: 16rpx;
+}
+
+.recommend-kp {
+  display: block;
+  font-weight: 600;
+  color: #dc2626;
+  margin-bottom: 8rpx;
+}
+
+.recommend-q {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 6rpx;
+  padding: 8rpx 12rpx;
+  background: #fef3c7;
+  border-radius: 8rpx;
+}
+
+.q-difficulty {
+  font-size: 20rpx;
+  padding: 2rpx 8rpx;
+  border-radius: 4rpx;
+  margin-right: 8rpx;
+  flex-shrink: 0;
+}
+
+.q-difficulty.easy {
+  background: #bbf7d0;
+  color: #166534;
+}
+
+.q-difficulty.medium {
+  background: #fef08a;
+  color: #854d0e;
+}
+
+.q-difficulty.hard {
+  background: #fecaca;
+  color: #991b1b;
+}
+
+.q-stem-preview {
+  font-size: 22rpx;
+  color: #1f2937;
+  line-height: 1.4;
+}

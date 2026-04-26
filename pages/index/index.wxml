@@ -1,0 +1,81 @@
+<view class="page">
+  <view class="page-atmosphere" aria-hidden="true">
+    <view class="page-grid"></view>
+    <view class="page-orb page-orb--a"></view>
+    <view class="page-orb page-orb--b"></view>
+    <view class="page-scan"></view>
+  </view>
+
+  <view class="page-inner">
+  <view class="nav-large">
+    <text class="nav-large-title">奇迹说在线学习平台</text>
+    <text class="nav-large-subtitle">学习与测评</text>
+    <view class="nav-meta">
+      <text class="nav-chip">ADAPTIVE</text>
+      <text class="nav-dot">·</text>
+      <text class="nav-chip nav-chip--dim">LEARNING SUITE</text>
+    </view>
+  </view>
+
+  <view class="section-label">功能</view>
+  <view class="group">
+    <view class="row" hover-class="row-hover" hover-stay-time="70" bindtap="goCollect">
+      <view class="row-text">
+        <text class="row-title">学生信息登记</text>
+        <text class="row-subtitle">{{profileReady ? "已完成，可继续更新" : "请先填写学生信息"}}</text>
+      </view>
+      <view class="row-trail">
+        <text class="pill {{profileReady ? 'pill-done' : ''}}">{{profileReady ? profileSummary : "未完成"}}</text>
+        <text class="chevron" aria-hidden="true">›</text>
+      </view>
+    </view>
+
+    <view class="hairline" />
+
+    <view
+      class="row {{!profileReady ? 'row-disabled' : ''}}"
+      hover-class="{{profileReady ? 'row-hover' : ''}}"
+      hover-stay-time="70"
+      bindtap="goSchoolMatch"
+    >
+      <view class="row-text">
+        <text class="row-title">学校智能匹配</text>
+        <text class="row-subtitle">{{profileReady ? "根据学生背景生成院校建议" : "需先完成信息录入"}}</text>
+      </view>
+      <view class="row-trail">
+        <text class="pill {{profileReady ? 'pill-done' : ''}}">{{profileReady ? "可生成" : "未解锁"}}</text>
+        <text class="chevron" aria-hidden="true">›</text>
+      </view>
+    </view>
+
+    <view class="hairline" />
+
+    <view
+      class="row {{!profileReady ? 'row-disabled' : ''}}"
+      hover-class="{{profileReady ? 'row-hover' : ''}}"
+      hover-stay-time="70"
+      bindtap="goEnglish"
+    >
+      <view class="row-text">
+        <text class="row-title">英语能力测试</text>
+        <text class="row-subtitle">{{profileReady ? "开始10题自适应测评" : "需先完成信息录入"}}</text>
+      </view>
+      <view class="row-trail">
+        <text class="pill {{profileReady ? 'pill-done' : ''}}">{{profileReady ? "已解锁" : "未解锁"}}</text>
+        <text class="chevron" aria-hidden="true">›</text>
+      </view>
+    </view>
+  </view>
+
+  <block wx:if="{{lastReport}}">
+    <view class="section-label">最近</view>
+    <view class="group group-report">
+      <view class="report-block">
+        <text class="report-kicker">最近一次测试</text>
+        <text class="report-line">总分：{{lastReport.overall_score}}</text>
+        <text class="report-line">薄弱项：{{lastReport.weaknesses}}</text>
+      </view>
+    </view>
+  </block>
+  </view>
+</view>

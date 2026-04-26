@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="toolbar">
+    <button class="btn primary" bindtap="onLogin" loading="{{loading}}">登录</button>
+    <button class="btn primary" bindtap="onGenerate" loading="{{loading}}" disabled="{{!token}}">生成匹配报告</button>
+  </view>
+
+  <text class="status">状态：{{status}}</text>
+
+  <view class="summary" wx:if="{{report}}">
+    <text class="title">结论</text>
+    <text class="line">{{report.summary.recommendation}}</text>
+    <text class="line danger">{{report.summary.risk_alert}}</text>
+  </view>
+
+  <view class="group" wx:if="{{report}}">
+    <text class="group-title">冲刺院校</text>
+    <view class="school-card" wx:for="{{report.groups.reach}}" wx:key="school_name">
+      <text class="school-name">{{item.school_name}}（{{item.country}}）</text>
+      <text class="line">匹配度：{{item.match_score}}</text>
+      <text class="line">理由：{{item.reasons_text}}</text>
+    </view>
+  </view>
+
+  <view class="group" wx:if="{{report}}">
+    <text class="group-title">匹配院校</text>
+    <view class="school-card" wx:for="{{report.groups.match}}" wx:key="school_name">
+      <text class="school-name">{{item.school_name}}（{{item.country}}）</text>
+      <text class="line">匹配度：{{item.match_score}}</text>
+      <text class="line">理由：{{item.reasons_text}}</text>
+    </view>
+  </view>
+
+  <view class="group" wx:if="{{report}}">
+    <text class="group-title">保底院校</text>
+    <view class="school-card" wx:for="{{report.groups.safety}}" wx:key="school_name">
+      <text class="school-name">{{item.school_name}}（{{item.country}}）</text>
+      <text class="line">匹配度：{{item.match_score}}</text>
+      <text class="line">理由：{{item.reasons_text}}</text>
+    </view>
+  </view>
+</view>

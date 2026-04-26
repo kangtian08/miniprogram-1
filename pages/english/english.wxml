@@ -1,0 +1,102 @@
+<view class="page">
+  <view class="toolbar">
+    <button class="btn primary" bindtap="onLogin" loading="{{loading}}">登录</button>
+    <button class="btn primary" bindtap="onStart" loading="{{loading}}" disabled="{{!token}}">开始测评</button>
+    <button class="btn submit" bindtap="onSubmitPaper" loading="{{loading}}" disabled="{{!sessionId}}">交卷</button>
+  </view>
+
+  <view class="meta">
+    <text>进度：{{submittedCount}} / 10</text>
+    <text>theta：{{theta}}</text>
+  </view>
+  <view class="meta">
+    <text>策略：{{selectionReason || '暂无'}}</text>
+  </view>
+
+  <view class="question" wx:if="{{currentQuestion}}">
+    <text class="q-title">题目：{{currentQuestion.id}}</text>
+    <text class="q-stem">{{currentQuestion.stem}}</text>
+
+    <view wx:if="{{currentQuestion.options && currentQuestion.options.length}}">
+      <view class="opt" wx:for="{{currentQuestion.options}}" wx:key="*this" data-value="{{item}}" bindtap="onPickOption">
+        {{item}}
+      </view>
+    </view>
+
+    <input class="input" value="{{answer}}" bindinput="onAnswerInput" placeholder="输入你的答案" />
+    <button class="btn primary" bindtap="onSubmitCurrent" loading="{{loading}}" disabled="{{done}}">
+      提交本题并获取下一题
+    </button>
+  </view>
+
+  <view class="report" wx:if="{{report}}">
+    <text class="report-title">报告</text>
+    <view class="cards">
+      <view class="score-card">
+        <text class="k">总分</text>
+        <text class="v">{{report.overall_score}}</text>
+      </view>
+      <view class="weak-card">
+        <text class="k">薄弱项</text>
+        <text class="v">{{report.weaknesses.join('、')}}</text>
+      </view>
+    </view>
+
+    <view class="chart-block">
+      <text class="chart-title">知识点掌握度（真实数据）</text>
+      <view wx:if="{{report.knowledge_scores && report.knowledge_scores.length > 0}}">
+        <view wx:for="{{report.knowledge_scores}}" wx:key="name" class="bar-item">
+          <view class="bar-meta">
+            <text>{{item.name}}（{{item.correct}}/{{item.total}}）</text>
+            <text>{{item.accuracy}}%</text>
+          </view>
+          <view class="bar-track">
+            <view class="bar-fill" style="width: {{item.accuracy}}%;"></view>
+          </view>
+        </view>
+      </view>
+      <view wx:else>
+        <text class="comment">暂无答题数据</text>
+      </view>
+    </view>
+
+    <view class="chart-block" wx:if="{{report.recommended_questions && report.recommended_questions.length > 0}}">
+      <text class="chart-title">薄弱项推荐练习</text>
+      <view wx:for="{{report.recommended_questions}}" wx:key="knowledge_point" class="recommend-section">
+        <text class="recommend-kp">{{item.knowledge_point}}</text>
+        <view wx:for="{{item.questions}}" wx:for-item="q" wx:key="id" class="recommend-q">
+          <text class="q-difficulty {{q.difficulty}}">[{{q.difficulty}}]</text>
+          <text class="q-stem-preview">{{q.stem}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="chart-block">
+      <text class="chart-title">能力雷达图（简版）</text>
+      <canvas canvas-id="radarCanvas" class="radar-canvas"></canvas>
+    </view>
+
+    <view class="chart-block" wx:if="{{hasTeacherComment}}">
+      <text class="chart-title">老师评语</text>
+      <text class="comment">{{reportView.teacher_comment}}</text>
+    </view>
+
+    <view class="chart-block" wx:if="{{hasNextActions}}">
+      <text class="chart-title">下一步建议</text>
+      <view wx:for="{{reportView.next_actions}}" wx:key="*this" class="action-item">
+        {{index + 1}}. {{item}}
+      </view>
+    </view>
+
+    <view class="chart-block" wx:if="{{hasDiagnostics}}">
+      <text class="chart-title">诊断指标</text>
+      <text class="comment">
+        作答题数：{{reportView.answered_count}}；
+        正确率：{{reportView.accuracy_text}}；
+        theta：{{reportView.theta_text}}
+      </text>
+    </view>
+  </view>
+
+  <text class="status">状态：{{status}}</text>
+</view>

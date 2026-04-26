@@ -250,4 +250,11 @@ Page({
       jsonPreview: JSON.stringify(env, null, 2),
     });
   },
+
+  onSaveProfile() {
+    const env = this.buildEnvelope();
+    if (!env) return;
+    wx.setStorageSync("student_profile", env.studentProfile);
+    wx.showToast({ title: "已保存，可去英语测试", icon: "success" });
+  }
 });

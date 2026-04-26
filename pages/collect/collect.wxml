@@ -71,7 +71,8 @@
     </picker>
   </view>
 
-  <button class="btn-primary" bindtap="onCopyJson">复制 JSON 发给顾问</button>
+  <button class="btn-primary" bindtap="onSaveProfile">保存信息（用于英语测试）</button>
+  <button class="btn-secondary" bindtap="onCopyJson">复制 JSON 发给顾问</button>
   <button class="btn-secondary" bindtap="onPreview">预览 JSON</button>
 
   <text wx:if="{{showJson}}" class="json-preview" selectable>{{jsonPreview}}</text>
